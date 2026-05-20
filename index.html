@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cockroach Janta Party</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f6f0e2;
+    color:#1f140d;
+    overflow-x:hidden;
+}
+
+/* TOP BAR */
+
+.topbar{
+    background:#1f140d;
+    color:white;
+    text-align:center;
+    padding:14px;
+    letter-spacing:4px;
+    font-size:14px;
+}
+
+/* NAVBAR */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    border-bottom:3px solid #1f140d;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo-circle{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    border:3px solid #b45512;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:35px;
+    background:white;
+}
+
+.logo h1{
+    font-size:32px;
+    line-height:32px;
+    font-weight:900;
+}
+
+.join-btn{
+    background:#1f140d;
+    color:white;
+    text-decoration:none;
+
+    padding:18px 35px;
+
+    border:4px solid #1f140d;
+
+    box-shadow:7px 7px 0px #c75a10;
+
+    letter-spacing:4px;
+    font-weight:bold;
+
+    transition:0.3s;
+}
+
+.join-btn:hover{
+    transform:translateY(-3px);
+    background:#c75a10;
+}
+
+/* HERO */
+
+.hero{
+    padding:60px 25px;
+}
+
+.tag{
+    display:inline-block;
+
+    border:2px solid #a83232;
+    border-radius:50px;
+
+    padding:15px 25px;
+
+    color:#a83232;
+
+    letter-spacing:5px;
+
+    margin-bottom:40px;
+}
+
+.hero h2{
+    font-size:95px;
+    line-height:90px;
+    font-weight:900;
+}
+
+.lazy{
+    color:#d45c13;
+}
+
+.un{
+    color:#1f6b38;
+    font-style:italic;
+    font-weight:500;
+}
+
+.hero p{
+    margin-top:35px;
+
+    font-size:32px;
+    line-height:52px;
+
+    max-width:900px;
+}
+
+.big-btn{
+    display:inline-block;
+
+    margin-top:45px;
+
+    background:#c75a10;
+    color:white;
+    text-decoration:none;
+
+    padding:25px 55px;
+
+    border:5px solid #1f140d;
+
+    box-shadow:10px 10px 0px #1f140d;
+
+    font-size:28px;
+    font-weight:bold;
+    letter-spacing:4px;
+
+    transition:0.3s;
+}
+
+.big-btn:hover{
+    transform:scale(1.03);
+}
+
+/* MEMBERS COUNTER */
+
+.members-counter{
+
+    width:320px;
+
+    margin:20px auto 60px;
+
+    background:#1f140d;
+
+    color:white;
+
+    text-align:center;
+
+    padding:30px;
+
+    border:5px solid #c75a10;
+
+    box-shadow:10px 10px 0px #c75a10;
+}
+
+.members-counter p{
+
+    letter-spacing:6px;
+
+    margin-bottom:15px;
+
+    font-size:18px;
+}
+
+.members-counter h2{
+
+    font-size:90px;
+
+    color:#ffb347;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+
+    gap:20px;
+
+    padding:40px 25px;
+
+    border-top:3px solid #1f140d;
+}
+
+.stat-box h3{
+    font-size:70px;
+    font-weight:900;
+}
+
+.stat-box p{
+    margin-top:10px;
+    letter-spacing:5px;
+    color:#444;
+}
+
+/* POSTER */
+
+.poster{
+    padding:40px 25px 70px;
+}
+
+.poster-card{
+    background:white;
+
+    border:5px solid #1f140d;
+
+    box-shadow:10px 10px 0px #c75a10;
+
+    overflow:hidden;
+}
+
+.poster-top{
+    background:#c75a10;
+    color:white;
+
+    padding:18px;
+
+    letter-spacing:5px;
+    font-weight:bold;
+}
+
+.poster-body{
+    padding:35px;
+    text-align:center;
+}
+
+.poster-image{
+    font-size:90px;
+    margin-bottom:15px;
+}
+
+.poster-body h2{
+    margin-top:20px;
+
+    font-size:75px;
+    line-height:75px;
+    font-weight:900;
+}
+
+.green{
+    color:#1f6b38;
+}
+
+.poster-body p{
+    margin-top:20px;
+
+    font-size:24px;
+    line-height:38px;
+}
+
+.quote{
+    background:#1f140d;
+    color:white;
+
+    text-align:center;
+
+    padding:45px 20px;
+
+    font-size:40px;
+    line-height:55px;
+    font-weight:bold;
+}
+
+/* MEMBERSHIP */
+
+.membership-section{
+    padding:80px 25px;
+}
+
+.membership-title{
+    text-align:center;
+
+    color:#b45512;
+
+    letter-spacing:6px;
+
+    margin-bottom:25px;
+}
+
+.membership-section h2{
+    text-align:center;
+
+    font-size:90px;
+    line-height:85px;
+    font-weight:900;
+}
+
+.membership-section h2 span{
+    color:#1f6b38;
+    font-style:italic;
+    font-weight:500;
+}
+
+.membership-text{
+    text-align:center;
+
+    font-size:30px;
+    line-height:50px;
+
+    margin-top:35px;
+    margin-bottom:60px;
+}
+
+/* MEMBER CARD */
+
+.member-card{
+    background:#f7f1e4;
+
+    border:5px solid #1f140d;
+
+    box-shadow:10px 10px 0px #1f140d;
+
+    padding:35px;
+
+    margin-bottom:35px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.member-card:hover{
+    transform:scale(1.02);
+}
+
+.req{
+    color:#b45512;
+
+    letter-spacing:5px;
+
+    margin-bottom:15px;
+}
+
+.member-card h3{
+    font-size:55px;
+    line-height:55px;
+    font-weight:900;
+}
+
+.member-card p{
+    margin-top:18px;
+
+    font-size:28px;
+    line-height:42px;
+}
+
+.tick{
+    width:100px;
+    height:100px;
+
+    border:4px solid #1f140d;
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:55px;
+    color:#1f6b38;
+
+    min-width:100px;
+
+    transition:0.3s;
+}
+
+.tick.active{
+    background:#1f6b38;
+    color:white;
+    transform:scale(1.1);
+}
+
+.join-bottom-btn{
+    display:block;
+
+    width:max-content;
+
+    margin:70px auto 0;
+
+    background:#c75a10;
+    color:white;
+    text-decoration:none;
+
+    padding:25px 60px;
+
+    border:5px solid #1f140d;
+
+    box-shadow:10px 10px 0px #1f140d;
+
+    font-size:28px;
+    font-weight:bold;
+    letter-spacing:5px;
+}
+
+/* CONTACT SECTION */
+
+.contact-section{
+    padding:80px 25px;
+    background:#f6f0e2;
+}
+
+.contact-banner{
+    width:100%;
+    height:260px;
+
+    background:linear-gradient(135deg,#ff7a00,#fff,#138808);
+
+    border:5px solid #1f140d;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    font-size:45px;
+    font-weight:900;
+
+    margin-bottom:70px;
+
+    box-shadow:10px 10px 0px #1f140d;
+}
+
+.contact-small-title{
+    color:#b45512;
+
+    letter-spacing:7px;
+
+    margin-bottom:30px;
+
+    font-size:20px;
+}
+
+.contact-section h2{
+    font-size:100px;
+    line-height:90px;
+    font-weight:900;
+}
+
+.contact-text{
+    margin-top:40px;
+
+    font-size:32px;
+    line-height:52px;
+
+    max-width:1000px;
+
+    margin-bottom:70px;
+}
+
+.contact-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+
+    gap:30px;
+
+    padding:35px 0;
+
+    border-top:2px solid rgba(0,0,0,0.15);
+}
+
+.left{
+    min-width:220px;
+
+    color:#5c5148;
+
+    letter-spacing:8px;
+
+    font-size:20px;
+}
+
+.right{
+    flex:1;
+
+    font-size:38px;
+    line-height:50px;
+}
+
+.right h3{
+    font-size:42px;
+    margin-bottom:8px;
+}
+
+.right span{
+    letter-spacing:6px;
+    font-size:18px;
+    color:#5c5148;
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    color:#ddd;
+
+    text-align:center;
+
+    padding:25px;
+
+    letter-spacing:4px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .logo h1{
+        font-size:22px;
+        line-height:24px;
+    }
+
+    .hero h2{
+        font-size:58px;
+        line-height:58px;
+    }
+
+    .hero p{
+        font-size:22px;
+        line-height:38px;
+    }
+
+    .poster-body h2{
+        font-size:48px;
+        line-height:50px;
+    }
+
+    .quote{
+        font-size:28px;
+        line-height:40px;
+    }
+
+    .membership-section h2{
+        font-size:58px;
+        line-height:58px;
+    }
+
+    .membership-text{
+        font-size:22px;
+        line-height:38px;
+    }
+
+    .member-card{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:25px;
+    }
+
+    .member-card h3{
+        font-size:42px;
+        line-height:42px;
+    }
+
+    .member-card p{
+        font-size:22px;
+        line-height:34px;
+    }
+
+    .tick{
+        width:80px;
+        height:80px;
+        font-size:42px;
+    }
+
+    .join-bottom-btn{
+        font-size:22px;
+        padding:20px 35px;
+    }
+
+    .contact-banner{
+        height:170px;
+        font-size:28px;
+    }
+
+    .contact-section h2{
+        font-size:58px;
+        line-height:58px;
+    }
+
+    .contact-text{
+        font-size:22px;
+        line-height:38px;
+    }
+
+    .contact-row{
+        flex-direction:column;
+        gap:12px;
+    }
+
+    .left{
+        font-size:16px;
+        letter-spacing:5px;
+    }
+
+    .right{
+        font-size:24px;
+        line-height:36px;
+    }
+
+    .right h3{
+        font-size:30px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    PARTY LAUNCH • VOLUME 1 • EDITION 1
+</div>
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-circle">
+            🪳
+        </div>
+
+        <h1>
+            COCKROACH <br>
+            JANTA PARTY
+        </h1>
+
+    </div>
+
+    <a href="#membership" class="join-btn">
+        JOIN THE PARTY
+    </a>
+
+</nav>
+
+<section class="hero">
+
+    <div class="tag">
+        ● PARTY LAUNCH • LIVE SINCE YESTERDAY
+    </div>
+
+    <h2>
+        Voice of <br>
+        the <span class="lazy">Lazy</span> & <br>
+        <span class="un">Unemployed.</span>
+    </h2>
+
+    <p>
+        A political party for the people the system forgot to count.
+        Five demands. Zero sponsors. One large stubborn swarm.
+    </p>
+
+    <a href="#membership" class="big-btn">
+        JOIN THE PARTY →
+    </a>
+
+</section>
+
+<!-- MEMBERS COUNTER -->
+
+<div class="members-counter">
+
+    <p>
+        JOIN MEMBERS
+    </p>
+
+    <h2 id="memberCount">
+        0
+    </h2>
+
+</div>
+
+<section class="stats">
+
+    <div class="stat-box">
+        <h3>5</h3>
+        <p>DEMANDS</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>0</h3>
+        <p>CORPORATE DONORS</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>∞</h3>
+        <p>PATIENCE</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>1</h3>
+        <p>FOUNDER</p>
+    </div>
+
+</section>
+
+<section class="poster">
+
+    <div class="poster-card">
+
+        <div class="poster-top">
+            OFFICIAL POSTER • NO. 001
+        </div>
+
+        <div class="poster-body">
+
+            <div class="poster-image">
+                🪳
+            </div>
+
+            <h2>
+                STRONGER <br>
+                <span class="green">TOGETHER</span>
+            </h2>
+
+            <p>
+                UNITY • RESILIENCE • PROGRESS
+            </p>
+
+            <p>
+                One movement. One voice.
+                One nation of cockroaches.
+            </p>
+
+        </div>
+
+        <div class="quote">
+            “They tried to step on us. <br>
+            We came back.”
+        </div>
+
+    </div>
+
+</section>
+
+<section id="membership" class="membership-section">
+
+    <div class="membership-title">
+        MEMBERSHIP
+    </div>
+
+    <h2>
+        Are you <br>
+        eligible <br>
+        to <span>join?</span>
+    </h2>
+
+    <p class="membership-text">
+        We do not check religion, caste or gender.
+        We do however have four standards.
+    </p>
+
+    <!-- CARD 1 -->
+
+    <div class="member-card" onclick="toggleTick(this)">
+
+        <div>
+
+            <div class="req">
+                REQ / 01
+            </div>
+
+            <h3>
+                Unemployed
+            </h3>
+
+            <p>
+                By force, by choice or by principle.
+                We don't ask.
+            </p>
+
+        </div>
+
+        <div class="tick">
+            ✓
+        </div>
+
+    </div>
+
+    <!-- CARD 2 -->
+
+    <div class="member-card" onclick="toggleTick(this)">
+
+        <div>
+
+            <div class="req">
+                REQ / 02
+            </div>
+
+            <h3>
+                Lazy
+            </h3>
+
+            <p>
+                Physically only.
+                The brain may continue to spiral.
+            </p>
+
+        </div>
+
+        <div class="tick">
+            ✓
+        </div>
+
+    </div>
+
+    <!-- CARD 3 -->
+
+    <div class="member-card" onclick="toggleTick(this)">
+
+        <div>
+
+            <div class="req">
+                REQ / 03
+            </div>
+
+            <h3>
+                Chronically Online
+            </h3>
+
+            <p>
+                Minimum 11 hours a day including bathroom breaks.
+            </p>
+
+        </div>
+
+        <div class="tick">
+            ✓
+        </div>
+
+    </div>
+
+    <!-- CARD 4 -->
+
+    <div class="member-card" onclick="toggleTick(this)">
+
+        <div>
+
+            <div class="req">
+                REQ / 04
+            </div>
+
+            <h3>
+                Can rant professionally
+            </h3>
+
+            <p>
+                Sharp, honest and meaningful opinions only.
+            </p>
+
+        </div>
+
+        <div class="tick">
+            ✓
+        </div>
+
+    </div>
+
+    <a href="#contact-section"
+    class="join-bottom-btn"
+    onclick="increaseMember()">
+
+        JOIN THE PARTY →
+
+    </a>
+
+</section>
+
+<section id="contact-section" class="contact-section">
+
+    <div class="contact-banner">
+        🪳 COCKROACH JANTA PARTY 🪳
+    </div>
+
+    <div class="contact-small-title">
+        GET IN TOUCH
+    </div>
+
+    <h2>
+        Connect <br>
+        with us.
+    </h2>
+
+    <p class="contact-text">
+        Want to join, volunteer, complain
+        or send a meme? Use the form.
+        We read everything and reply
+        to most things.
+    </p>
+
+    <div class="contact-row">
+
+        <div class="left">
+            EMAIL
+        </div>
+
+        <div class="right">
+            contact 9414405086
+        </div>
+
+    </div>
+
+    <div class="contact-row">
+
+        <div class="left">
+            PRESS
+        </div>
+
+        <div class="right">
+            media @cockroachjanta_party__rj
+        </div>
+
+    </div>
+
+    <div class="contact-row">
+
+        <div class="left">
+            HEADQUARTERS
+        </div>
+
+        <div class="right">
+            Wherever the wifi works.
+        </div>
+
+    </div>
+
+    <div class="contact-row">
+
+        <div class="left">
+            FOUNDER
+        </div>
+
+        <div class="right">
+
+            <h3>
+                Surya Sisodiya
+            </h3>
+
+            <span>
+                FOUNDER & CONVENOR
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    COCKROACH JANTA PARTY © 2026
+</footer>
+
+<script>
+
+/* TICK BUTTON */
+
+function toggleTick(card){
+
+    let tick = card.querySelector(".tick");
+
+    tick.classList.toggle("active");
+
+}
+
+/* MEMBER COUNTER */
+
+let members = localStorage.getItem("partyMembers");
+
+if(members == null){
+
+    members = 0;
+
+}else{
+
+    members = parseInt(members);
+
+}
+
+document.getElementById("memberCount").innerText = members;
+
+/* INCREASE MEMBERS */
+
+function increaseMember(){
+
+    members++;
+
+    localStorage.setItem("partyMembers", members);
+
+    document.getElementById("memberCount").innerText = members;
+
+}
+
+</script>
+
+</body>
+</html>	
